@@ -67,7 +67,7 @@ _NORMAL_EMOJIS = {
     "warning": "⚠️", "info": "ℹ️", "lock": "🔒", "online": "🟢",
     "offline": "🔴", "video": "🎬", "link": "🔗", "folder": "📁",
     "upi": "💳", "calendar": "📅", "lightbulb": "💡", "question": "❓",
-    "point_down": "👇", "kuro": "🖤",
+    "point_down": "👇", "snake": "🐍",
     "file":           "📄",
 }
 
