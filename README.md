@@ -1,38 +1,31 @@
-# Snake Engine bot — free Render deploy
+# Snake Engine bot - free Render deploy
 
-Your Telegram shop bot, branded as **Snake Engine** — a venom-green admin console
-built around the snake-crest logo, with every secret moved out of the files and
-into Render environment variables.
+Your developer's Telegram shop bot, rebranded to **Snake Engine**, with every secret
+moved out of the files and into Render environment variables.
 
-## What's in this build
+## What changed vs. the original zip
 
-| File | Notes |
+| File | Change |
 |---|---|
 | `config.py` | `BOT_TOKEN`, `ADMIN_ID`, `ADMIN_IDS`, `ADMIN_PIN`, `PANEL_PIN`, `API_MID`, `UPI_ID`, `QR_API_URL`, `VERIFY_API_URL`, `BOT_NAME`, `ADMIN_USERNAME`, `PANEL_LOGO_URL` all read from environment variables. `BOT_NAME` defaults to `Snake Engine`. `ADMIN_PORT` follows Render's `PORT`. |
-| `bot.py` | Same shop logic, pricing and menus as before. Stops with a clear message if `BOT_TOKEN` is missing. |
-| `admin.py` | Flask session secret is random instead of a hardcoded string. Theme rebuilt for the Snake Engine crest. |
-| `assets/logo.png` | Snake Engine crest (512 × 512). |
+| `bot.py` | Stops with a clear message if `BOT_TOKEN` is missing. |
+| `admin.py` | Flask session secret is random instead of the hardcoded string. |
 | `Dockerfile` | Health check uses `$PORT` instead of a fixed 3000. |
-| `render.yaml` | Service `snake-engine`, `plan: free`, no paid disk, secrets declared with `sync: false`. |
+| `render.yaml` | `plan: free`, no paid disk, secrets declared with `sync: false`. |
 
-**Nothing about how the bot works has changed** — prices, games, plans, payments,
-emojis, buttons and admin pages are the same. Only the brand, the logo and the
-panel theme are new.
+The shop logic, pricing, emojis and admin pages are unchanged.
 
 ## Branding (Snake Engine)
 
 - **Name:** `Snake Engine` (set `BOT_NAME` in Render to change it again).
-- **Logo:** the crest is embedded inside `config.py` as a base64 PNG, so the panel
-  needs no external image host. To swap it later, set `PANEL_LOGO_URL` to any public
-  image URL, or drop a new base64 data URI into `_LOGO_DATA_URI`.
-- **Colours**, taken from the logo: venom green `#2FD45F` (primary), `#7EF0A2`
-  (light), `#128A3E` (deep) and lime `#B6F24A` (highlight), on a green-black base
-  `#0B0F0D` / `#141B17` / `#19211C`.
-  Everything lives in the CSS variables at the top of `BASE_CSS` in `admin.py` —
-  change those four values and the whole panel re-themes.
-- **Type:** Barlow Condensed for headings, Inter for body text.
-- Red stays reserved for errors and destructive actions, amber for promos,
-  purple for VIP.
+- **Logo:** the crowned green snake emblem is embedded inside `config.py` as a base64 PNG
+  (transparent background), so the panel works with no external image host. A full-size copy
+  also sits at `assets/logo.png`. To swap it later, set `PANEL_LOGO_URL` to any public image
+  URL, or drop a new base64 data URI into `_LOGO_DATA_URI`.
+- **Colours:** panel theme is built from the logo — snake green `#17C60D` (primary),
+  `#4ADE3B` (light), `#0A7A03` (deep) on near-black charcoal `#0B100D` / `#131A16` / `#19211B`.
+  All of it lives in the CSS variables at the top of `BASE_CSS` in `admin.py`.
+  Red stays reserved for destructive actions and errors, amber for promos, violet for VIP accents.
 
 ## Environment variables to set in Render -> Environment
 
@@ -60,6 +53,7 @@ BOT_TOKEN="123:abc" ADMIN_ID="123" ADMIN_PIN="pin" python start.py
 `/app/data` is wiped whenever the service restarts or redeploys. The bot zips
 that folder and sends it to your admin chat every hour. After a restart, send
 that zip back to the bot and use `/newdata` to restore.
+
 
 ## PayTM automatic payment flow (v2 update)
 
