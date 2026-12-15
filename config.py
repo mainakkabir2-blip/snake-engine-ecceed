@@ -1,5 +1,5 @@
 # ═══════════════════════════════════════════════════════════════════
-#  config.py — SHINIGAMI KEY SELLER BOT (Python)
+#  config.py — SNAKE ENGINE BOT (Python)
 # ═══════════════════════════════════════════════════════════════════
 
 import os
@@ -20,14 +20,109 @@ def _env_id_list(name: str, default: str) -> list:
 BOT_TOKEN      = _env("BOT_TOKEN")                                  # REQUIRED — Render -> Environment
 ADMIN_ID       = int(_env("ADMIN_ID", "0"))                         # Primary admin (auto-backups, alerts)
 ADMIN_IDS      = _env_id_list("ADMIN_IDS", _env("ADMIN_ID", "0"))   # Every admin (comma separated)
-ADMIN_USERNAME    = _env("ADMIN_USERNAME", "evloader")   # shown as @handle in support messages
+ADMIN_USERNAME    = _env("ADMIN_USERNAME", "snake_engine")   # shown as @handle in support messages
 ADMIN_PIN         = _env("ADMIN_PIN", "change-this-pin")            # Web panel PIN
 PANEL_PIN         = _env("PANEL_PIN", ADMIN_PIN)                    # phpweb.php PIN
 
 # ── Bot & Admin Panel Branding ─────────────────────────────────────
-BOT_NAME           = _env("BOT_NAME", "ev loader")        # Bot display name (bot messages + admin panel)
-ADMIN_PANEL_NAME   = _env("ADMIN_PANEL_NAME", "Admin Panel")  # Admin panel subtitle / tagline
-ADMIN_PANEL_LOGO_URL = _env("PANEL_LOGO_URL", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgdmlld0JveD0iMCAwIDk2IDk2Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNiMjM5ZmEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2OTBkZGUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSIyMiIgZmlsbD0idXJsKCNnKSIvPjx0ZXh0IHg9IjQ4IiB5PSI2MiIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjQyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2ZmZmZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RVY8L3RleHQ+PC9zdmc+")  # Admin panel logo (built-in EV badge)
+BOT_NAME           = _env("BOT_NAME", "Snake Engine")        # Bot display name (bot messages + admin panel)
+ADMIN_PANEL_NAME   = _env("ADMIN_PANEL_NAME", "Admin Console")  # Admin panel subtitle / tagline
+# Built-in brand mark (crowned green snake emblem on transparent) — override with PANEL_LOGO_URL.
+_LOGO_DATA_URI = (
+    "data:image/png;base64,"
+    "iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAMAAABlApw1AAAB4FBMVEVWoSglGSJj0yaX4CSd4VBeoF7L3LctZR0hjiLd6t0tUhte"
+    "CV6r2KBKYymXrJgooiAjYlJYZ19VqgAfZB5VXFXF8mQmEFgoS0Uiox4AqlUhwyMA/26LuzVq/wCHq2EAAP8jkSJ/foHC/zZOGzBB"
+    "PjdVVQBwzkaqAKogHyIbeh0/rkEzzDMA//9ci1x6yIOCfH+yvMG/6sHAv8D//wAAAAADAg0Otgn7/PkJRTcJqAsMFhILmxEKODAm"
+    "pyWm+hEUwQ8jtxgPJhITRxUYdRouxghVqlUmmiUQNxNR1goWWBcWaRkmtCULJyaU9A8A/wBz5QoAfwAipxwnmCcoKCoVhhgpiSix"
+    "/CvX2NcdtiJVVlbp6eg/vz8RRkEqhSq3uLY1NjQvdi4okycimByJ7Aw/fz/Ix8cmiSV4eHhV/1WIh4empqYbqCFpaWlm2g8QHCMn"
+    "iigtZy5JSUqYmJgAVQArWCsihxwoaCl//38qfCsAqgAbmSEuODFGygwjeiLP6c2w268OWCUTZSElaSQjeB2V+SQwVjIpoifs99Ip"
+    "FSsxdDJQtU9yxWsqlSgbdyExRio50gaMyYkwSjEoZhsmeyZTeClzpS5qumlw5CiQyjOT05Kq6DbQ9I8pOBo6PkInRigvhC6Mw5/1"
+    "AAAAoHRSTlP/EP////v/Ftn//wb///8NE/8DUwz/Cf9iA/8C/wL/Aa///wr/A/8D/5L/BQEL//////8BAP/+///+//7/+//+/f/+"
+    "/v8D9P///v7+//8B/wL8zv/+jv///f//BP9y//9Msf3/BP/+/wP///z///+rMf//Ay7+SgJtA/wV//////////7/GdL/DTT//5X+"
+    "////Gf+K/////////////yhUL3IG4QAAF5xJREFUeNrtXYd7E8e2lxsYHFoIaTc3yc17977eRyPtrla7q2pJtqxebFxxwR0bMMWm"
+    "mBYg1NBJCP/qm7rFjV2tZNnfdyf5wtrI8e83p8w5Z87MesA+H56/E9h2ZDL7mUA6Sv47fiW9LwmkrwBw/0EL/eJs9EpmfxHAs7/6"
+    "IpYd61wcXLlLaaQHGsSiAQTQ7K8WJYiGAqEg5RYvrzynLM6ORzN7ngCe/WIMoZfCYUnAHCCcnc2NDo6s/sBkcX7vEkgfxPCvIsyx"
+    "hOj1erVQArOACuIhy5jFBc5yLxJIfw5Aywsy+wQ+G1o8ER4TIBkClsUK9rF7jwD2PAeLsQpUx8zw2RAxi6yKZKHA7L2P9ROCp46z"
+    "f5eY7tUt4JtYSIgFTOUu1ItBfQhkEJrnxVkIKzvA11mEs8giLoNLe4fAFQw/q5vuJ4cWRkK4XB8Z1IEA8ooXimNEebx2RyIFUyN1"
+    "YeCewOeghTjOT8DXNMuXoRSMtaQze4BAFKzkEPyxLeDfMmHWYnH8xz8PzTAlS8JUsR4icEvgGzCY3Wb2xdRj/TkupwjwGZ9vin1r"
+    "DMrn6rAcuCRwCYzIECa3NN14JaXp+GM3ycO0z1flSqTCIhhoMoFM+pwMVdP0PzlsPCchDPNva17Gca7q1dhjTLkH0k0m8CeQs+D3"
+    "ap7JOH/Gq5r+hTgp6tagW4F80L0OedwZ8IjKZllcYIYbi92iADUcT1/kBMZkrk2pGNchKD/AS0gTCaS/zMEs0fPhft8SJaKJTEVC"
+    "OJJWQhRsWBEY/qxS0G2kUoelwA2BDDiXZQJY9vlmyENAV5UwSQUE8mVChbPkIY4CoaRB4GNzCQyAQVWlWj7c308loLVKccMEkAiS"
+    "RFmYOZCHhK5ClRXkhptIIA1GI2NUcbzcy4htDKEGWQagsccQww9DPJzANtBcI+7KMYVm6ywe7+eFyDUMT6EElDDyl/TPBLQQSMLs"
+    "sSYT+Kd7kFnk+rcFtmi1lVRBGdOYBqEhM2uQNdlK4DHM3nW/ENSJgNYKK48JhbfBPpTKz2qTTAIYr6QQY2BC4QQKSqylybFQV44T"
+    "8LZ3C8osDim+CwZVAfucMMWPDULLUt9Day2cgKTkmrwS/xmMqjIz3pelCJ74hPe7UvCMQGDHBYU6Iew9w7phF7i5Z5VRtJQ33Y2y"
+    "+RwuBRED+G3o93b0JBGQYuHb29znM8ejCCE9uJiFi+BsUwmcByezerzWFryDVAciO3j5/k7SinvLFEGrwEEw3lwbSKNYLss04lUp"
+    "2CtAEvtorzhMcXipOjc9PT01V10aFjdG2/DrZhMw69CRn3qD3YIRmebnlg/0+yyjPDRdzRtJJRRG3Mdy7ghkwAUZsoBTfFsq3WHi"
+    "EKvLZd/Wo39BTxeU2YPgfHMJEB0SuGr87ml/RdEP9fu2G1O6BG4r8vHzTV4HkBO5bARnOJb25qemp6ZNutNfLk9MDB2YKJfJ9w4Z"
+    "NnARxrpAurmhBBqrMpw0QC1Uq8NzEwz6xPLcUt6wXDFfnZ6YMz47BoXciPsaqUsCZ8Gioqfu3nxeXJqZQYm7b2J66VM1umsoNZAX"
+    "zwGXduCSAEoqUxWTDs3NDU+Vh+bydqpz8YsqrMwWu9wJwXVhqysGrxq+U8zPTOfNWjM3PTOEDABZwtDyVDW/kQKEldyKq4jILYFj"
+    "6SKsGMtr/gSPdD5MzUxsdkb9G3QrJCtQHnSjRi4JoIXoX4wsl4/hqR0cqa9/pmoy7dspmBrtAp83h8BB0LIoCGY/tMUidujQ9euH"
+    "NnBYHjaEgIw5d6HmoMJlLDTSCWHWVFlcmjFN/fUbz14/TMkCGbL88Jd3nxlEhqpG3Rf9P87VysAFAaS3gyj+HNNDzvy0MffX33Uw"
+    "5Dy1hITGw2fX+UcmlvSqHcT5/fguE7gCWkYhTOn6Xx3S0d94LZuR4ywmmVxff9wpYRKp/+QcZrhXulY7g5oJjIM/ckj0fPr5+ovR"
+    "ZyULeDLCATz8/pvJgiQJD28wW+B6dC0F5Qvgi10kcBCcQ6orMQda5bpz6J1H2IyeMPDTgVjcDBekDkZhmYd2Koz9UUuRpUYCA+Cc"
+    "rKe3R/jsX/9FhdsN4abfb3BIJAuMwoTItUjNfXk2vTsEkPdfkfXq/zKH3+5RI5EIL2gpCjddrkR+y0iEO4hPKjNDmISpWnJkT23m"
+    "W8zCCsWfZ9rzc/vaWvcaI6BAoZAMxTVNDHnetEYIAQmBFvFYWOghXEKhW58RQ6AMNLmmrVfnBJCefsTbeklW1aX4P5vvRgMTQBSE"
+    "JLftI22lN1yHEGbTeteDvozHTxwyGMSJIWcaTSAD7j9CcLI0FRbpynSgbb6PMEDwn2aNysl3pVK3YCJgCbEXMAU/dr5lkVV7Yc6x"
+    "CDyO8bd0QmNb7wDVnra+PkbgqXnHqb0UfKP7JEygxxoz9fhvBrQOvCzrZuBYiRwSSKcxfn3xnaHTf+bMGc5gzDTJR0q9dwy3tAUB"
+    "rzfwlV+rIi2c5mYg33WYZTok8CfwI4QXRTP+38709uoEfsXfPvH9P7JaV3BeF4AiBSgBUbQKwR/4CvkBGtwl1MqiLoLxBhCIgsuq"
+    "jj9PYodTCCYj0Nd9mLtVHOaI74NBQwBKmBEY7h+aMiU2PadPBwITvgm29YpDCrwgn8c0/qPeBDLpCzG9FDfVT9U/iAgQBq0eut9H"
+    "1IoS6DWtZDcZAS/+uaElEwN/oGfIN8eqXeoiuIS7d0DXYMcXNoILRwTOgmKFVeKGifs/8J7iRwR6ez2UmU5AKwX7DPx4GaAE6Lo9"
+    "lDfLoGfCx+1YfoCX45ViLGVrH9yZCrXEYMxAidU/SAkE73j0PfqjPtpP8LIURD6Ur8TrAe5GJzYEct4AlkF5mnexjIK7g7ksypYH"
+    "7XQieBxZAAogqJfE83+AqA8Zbz2/mwzzxDQ2Yg2ZwLyqQrVb4QLwW+NuvUqH46MnbDEYg9KPuG9QgLHVehvxABhMzRIPWkXaf+pM"
+    "MNgdwdFPRE3GkW8R4+FJU7L7lgoneKdbF0CAZz7LVgbIDPw9J6ZYhoklJkgQFm1FRk4IXAKLkO7IIACneumGAJksHPzgJCDytye8"
+    "UErxo3/Jh6SA37IMLNEIimtRwI/++YpX7FJjCa2Aw4rzdScwykxgCK1eOn5zzAzbvz+iidrhVyWCPtjbTU0gEfBbQiGvSPWIWbLo"
+    "xwzo881rcbKkjdorFzmVQIzZ6bP50tpWmYvQ2l5Cg5pGbzcUTKG0dR0mDIb09QwlCaa/vwWzI/ZWMo8jL7qo0lVgyvd6/s7WmZcA"
+    "u3vvIPB3+rojPBWgChTY0NBVNimRiAkYEhKRt7ufBg0wYpXu8g77Xq+9EbbNviCyayOTQVEQIbCx2vuBpDO6FZgllFDVQZvdXE4I"
+    "HAcjWZYGlH8RItvjZ+BZTkbW4C0CORpKMREsBMx/jwTw3GZm4ITAeXAwy4xg6p0Edxo4oRTCoYKBP7C5PJ03W4Gl6JtSF+2G1c5s"
+    "YBSqt6iSfr8BrmlgAaCEUhO9cbSeCuvb4WcisFSsh1mCL6/Yrfd6nJhAMcW39LxPUgw6XnQK4XBSH4k47+pLkGLENvrDraD/g6ll"
+    "8HsPSwvsNyHYJ3AFrKSgrFvir7iBQygYcDe3FyP4BWq/2jYfKZenjJ8+8l2pNc56Yu23ctkmkEkflGHKtPUuKcJOrd7ibRVKSVoH"
+    "2vZjxhaaeORtqbRGCk0OfKgTAt9gA0iYNFWcZPOa/0t+c4v9LTmF4O+gPtbPv2wrBUutV9ep5Gz7UAcEonhD9SK3vWHTL58uf7Bg"
+    "0UKHJ+WUXGDwAza68T3v8dLdWpjVWFZ21351xSaBTOYuSrjplE8hy9MTquEyqeqITw4fPvLSg0YrGqlY+CaD/+nzBL97aOSB8JNS"
+    "WRyiMMj+4QiPXQEU+Y72EqljhSiyOV8/fnj5HgdApTtvWj2xa8kErx72fBr+8CsWN7UVJBqqX8NN4dE6EziPa7msQRGntAekb2+y"
+    "sBrPv+cnhL7N41n3syI6nnsb6L1PvmPwg2ckSejkPrTFQY3XHoFLoBOyZJgEkR0CaYCeoZHAMApAW1/6e3oCvH5rC70XOR6e0vVK"
+    "iAD5Beu4uDVeZwJRLABqwVWiQFIqRHvpSbvuq5/abhnY7YGnjkcfYwg/ab8Tr+KTHaDuBJALjevJsE8mEdEceiJY29/Gseb09CyI"
+    "trATx9MWNI1sgQsgZDeVdEIgA/6QocSMFo1nElanfD/fX/H4bQM3we818KsFLgDvJN6wzNSZgJEHcAHgtAZHYsPeGsbvr9pwJUYn"
+    "0IvxMwHEcVXlz/Wujaa7cgrNxIgLfSfgZsq8r1w+VAP8w69wHYwQoEWlbkGSuAvCG00PnNWnPXY06AJvTiTxb0rA9jDtW5oYcg7f"
+    "Q6t4vUwEfSjtxPilWSIAEfnQH5ztk3lsaRDrFxaJCxKIBvWXvf3LztCLv7b29vZx/HjyVQGX7iTdAkgYNF5vAmkwyjSI+NBfBGzQ"
+    "ed+Ud2LGEfwjGH4fIkAZ9K1BnHhSCdBFGKeSxxuwQ/PlPdZlzzQIN0xXkQFP/68TxzPf2kcHIUAmH3L8wmPjZNbZehMgvZVJ3Qdd"
+    "F8j+6hxaAobLDuD38YHg93VDXrKgBK7SMPE29qHn603gID6qFNKT8HeUwBQGP7Nkz29i+PP6/Bv1IlIExQJYp0o2BnNd6bqr0AB4"
+    "wU7KLDETwASqQySVseV45lu7u+fnGQNj8nUBCFdZv2y2sui4n90OgUeqqunL8EP065ERD5Nyfn7h0/C76aAEIlCw1o8kfQ1DijZb"
+    "cb5X/2kCx8AjhRcUGQHcrJu35Tc5fEQATf4G+FwAvAEeRdKNIDAAfmTtxbgh1PevgukUyc7wbyP4a2sUf18r0x0FbjQASdSPjMKv"
+    "HR8PtaVCZgIy3g0o2HA8F9e6n0Y4fj75CiyEja1vSTApEPKiFfmj464nWwTMKuQRzIfZtocfeUr6Jtas8MPxpGAqoJoViBwsW2lA"
+    "q8EASocFqxGbj6luCf82gx+JPLXA18SwpQKMPZBR9ArjckT93eg4GExRpSdu9JnAD+htb7pqJKLjf8rhC2GRnAsy9wAiAglLP/v9"
+    "BvQLRcExtjdJFrKyBK3n2TZduaBGFM4AyYGVfwXcHpK0VuAFPYjjRfVR513IdkKJVZlF02SHN6Z3wW1xAUmoQOq9XAC8ek2KkJqk"
+    "bPKgkvnegFq8qL1oNMd2Bf6CCRzVdwY21EbFUJhdxwMVE3xFkULURK34CYGEpY8aDjaEAF6K6bFnokP9k8a+AKSNZVqcXsOj6PsF"
+    "xuRDCt9svVt5ILKxJ4+AvzaAwOf45oKE0d83VDDvbWy9P2MwpO4qPrbVEixZPMEklFdBA4wYjfv8jMAC6ZDr2Hl7ydwsqukXHEAo"
+    "bBcDMQ10sq3hjMBZUFSZ4yc5mV0G/ISuWCCYI2824A9bLyup7Z4JOwRIZfSa16uvxnYYCAW+7RsiiaP6pj0iWBXI6sXI3na0MSqE"
+    "/RA/6kMZHJWEHTcphbC+MRAmiOfvnGq14Gd1CLMJ1HS82GZp8aR+Yo/1Sd+Qd2Ag4FZvOr9xCQNe6y2d+k2weqB13n0p8lWgptO5"
+    "9qrTV8CommIz1hOgzTLPsttQIFtLAd4KisJn9U3p1M88iNqYBPQwSSUqzqrSzghksBWwK0XEQM9XR4k3eiZvViShsI4L1RSVeBFH"
+    "//Ptv/2MRGYRgIH/9IKuQTWdsLe/Q8MvIfGKpwM9gRNHsSb9zy8pwVgQBAnvLBldD/GsgrSHwPf9LJvxzz7W8Qd4HIG7/UDDCID0"
+    "fWTH3Oxwp6QW+OpEx9H/PtoRI8cypEJ4HW8OBIyNsaSKtIfCp7UAnYAx//oeZhIvw9EGEvgcPNB3+UibHtnK0HqMLSVjb4lO6Zgq"
+    "qH9j8HE90sjChKSp41Lvr8mt1nQezvY+cRSnBfxmHTx1Ww/edJLIQqGVw8cVeSMNNs8/F0AIqjXelmS/1QC3OxkM0G8/vT18FLoJ"
+    "ns/oaasJqwJZ8QeMOKjG+6ocNHvgWxhMDJADtHIwNsfikiDjAyb4VCgOPg4I28w/b4Iie8O1nQl1QCANWu6p8Ko5ABB7iBGQ7TFT"
+    "l4eE4dMzrXlWD96E37KNfw23TDecABLxXcQgpn2iInHr4Q3fBO/vnjHSaGLBFvw8WorPokC0xpsLnTV/g+P3IJR3rkh0fDb0X3rZ"
+    "bonVs7kHTVrwi4YFrNR6qthZ73QGtCA7SO1QmKse7TDt/InXTQoEN+IP6B1msLPmqyMdHoBADIo7Mcg/sXyJo6b2T+GnV+b9dXcI"
+    "gHQaXDY3bu3cyWHxQBv0X1egBF4Daj6W7vwY1r+BYkoJ2yJQNisQ3ICf+wJNgPIftd8SXsNBuAGc3uxkyHxqp8wKtBG/3sfVCVU3"
+    "V4/WQIBkmNsrkd7Cmjcr0Eb8AVNrYM7NvQa1HEUkYdGkCbG+iolkdTZ1d3MFUrbDjxQoe8HNVWE1HQY9C0YV+Nh6ECmgN9ywDGXO"
+    "FAPp+P0b8HslqJ4EB8EuE0in799ToGHIC6dNQREPkPsNBVKS2+EPK27v7KztPHEG4CZSQwZiwGAgGjEEUyCOX9yEP6EqjvrL6kYA"
+    "ZfkXZKiGLSfyLOiWDAXaHn8Iur+xs9Yj6VHMgFe7mHmeNgmgrKfxXP85/h5zOVp2fd+li0sBMAPTsSWkR/7Tpxm8aSON10sBfn/A"
+    "cgwiJAvyoOtLa2u/lgExQKFpzLKi9QSM03wdgmX+T/uNcgvFnxVSL9xfuuviYowouJtTobzVhuWEnsZb8ZvaqEMCxt/ce+aioOVR"
+    "ClaubVqU0RJwiOJPcj+L1cfch5yoCOqLely/7vKWMzCINF3eEF3jJYAUErn+UPzmLvYk+qm64Hd/RdW53Kb9vhnalGOaf3xe1cxw"
+    "sgLlj3XQH/cEkBrdR2pksYQqyiIlK34LfG8ohox/pQ6XZteDAG6wGrln2o4hFx2Q2jvH/8HaiyyGKzCV+2MPvUAhClaLWUFPEZbZ"
+    "Eszjnw0tRXj65WLLnnqFBcJyMgvH9CXghgQ3X1ul7+OTa8H22EtEBkBR5edrJogCRbbEryXxyyuKX+6117hk0iiqYAKYIh50S/wi"
+    "7rRJ4en/BuwtAvh8ChNAHve2m659MisPPiYfu/xDPae/PgQy6Qf6/tMQ8qDCFvhDBTT7amxwFYC6vsioLgTOgkcVVuqqYgP4Nrnx"
+    "UFkSNxqkcpdXQZ2nvy4EvsBxtX5A6LVknX+MHjtVeXSkpQHw60EAH1RnB4SW8emapPX1ReTS71zxHGgI/Lq8BeUcv3J0CRlA6hbX"
+    "+uRFEk+os7lHI138HXd7kMAl8wEhWf1V32PC4OVYrjjyJabZsJfauQ/mVngXwrTvdZbjl6AgxzqLH++Sz0RB44bHtQByTAB537vs"
+    "YeP2xNhl2r008A1o6HB/4ysXwMR1HlMj/JXO5/iljtHGv5rSUy8BzPk6QnoLNBwFruqFu0bAEIDoe83wh2bxYTyQAfuDABfA0A2W"
+    "0CRkQS2CK7uF3/WLdGRIbuivHjLa++RBZ2fxmkjg/+7naAOIWGZbk7chrhaeBfuDwDgYrFABLFdZgxPJ1o+BfUIg3RKjAqjO6e4f"
+    "ZevjYJ8QiILLVADiB9195p7vMn43BNL3Y+a9PoS/kmsBUbBfCJCtvqS52F9ZbKl3vtVIAplVswASMn5J4K4tX3UgQA7p6gXFX8m7"
+    "PpsxaiWQST83CeCautvu3zWBKHih3xVDbu4eqVOxdpcIkHsvmQAw/ti53V2+XBOIgmKFvflBiwnqri9fbgmQYuJVI/r/h113/y4J"
+    "IAGwV28g9w8Xwe67f3cEyAtBY+w1vRh/BuwvAviulUqIRv+zg7gNbX8ROJ4+TgUQhoJ8uXnqXzOBKC0mio8h7vccAPuNwBeACIC5"
+    "/3Gw7whgC4Bxkr1caDr+GghEwUoWFnD039nSfPw1EMC1LOF2DKpo+ToP9h+BKBjBXbhNiv7rQCDdlcP41SL4dwD2IQHyUmgBZgfr"
+    "0mrSBAJEAPjY5gDYlwSQACoQZk/uGfyO3wCxmlMU4eQecJ+1qtDzr7/++mDtbw/bK+E02McExo8d20v469Nu83cCLsb/A3xUNbbO"
+    "8OM+AAAAAElFTkSuQmCC"
+)
+ADMIN_PANEL_LOGO_URL = _env("PANEL_LOGO_URL", _LOGO_DATA_URI)  # Admin panel logo
 
 # ── Intro / Welcome ────────────────────────────────────────────────
 # Intro video and welcome message are now set dynamically via admin

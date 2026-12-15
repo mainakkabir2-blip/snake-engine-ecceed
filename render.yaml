@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: kuro-bot
+    name: snake-engine
     runtime: docker
     plan: free
     region: oregon

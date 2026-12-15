@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # ═══════════════════════════════════════════════════════════════════════════
-#  SHINIGAMI KEY SELLER BOT v4.6 — Automatic PayTM Payments — Python (pyTelegramBotAPI)
+#  SNAKE ENGINE BOT v4.6 — Automatic PayTM Payments — Python (pyTelegramBotAPI)
 #  Colored buttons: Blue (primary), Green (success), Red (danger) per Telegram Bot API
 # ═══════════════════════════════════════════════════════════════════════════
 
@@ -2098,7 +2098,7 @@ def handle_message(message: types.Message):
         # /version — Confirm which build is running (a deploy that never restarted still shows the old one)
         if text == "/version":
             bot.send_message(chat_id,
-                f"{emoji('info')} <b>{BOT_NAME} v{BOT_VERSION}</b>\n"
+                f"{emoji('info')} <b>Snake Engine Bot v{BOT_VERSION}</b>\n"
                 f"Build: {BOT_BUILD}\n"
                 f"Pay range command: <code>/pay_ind dd-mm-yyyy dd-mm-yyyy</code>",
                 parse_mode="HTML")
