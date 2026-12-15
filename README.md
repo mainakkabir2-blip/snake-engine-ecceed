@@ -1,31 +1,19 @@
-# Snake Engine bot - free Render deploy
+# ev loader bot - free Render deploy
 
-Your developer's Telegram shop bot, rebranded to **Snake Engine**, with every secret
+Your developer's Telegram shop bot, rebranded to **ev loader**, with every secret
 moved out of the files and into Render environment variables.
 
 ## What changed vs. the original zip
 
 | File | Change |
 |---|---|
-| `config.py` | `BOT_TOKEN`, `ADMIN_ID`, `ADMIN_IDS`, `ADMIN_PIN`, `PANEL_PIN`, `API_MID`, `UPI_ID`, `QR_API_URL`, `VERIFY_API_URL`, `BOT_NAME`, `ADMIN_USERNAME`, `PANEL_LOGO_URL` all read from environment variables. `BOT_NAME` defaults to `Snake Engine`. `ADMIN_PORT` follows Render's `PORT`. |
+| `config.py` | `BOT_TOKEN`, `ADMIN_ID`, `ADMIN_IDS`, `ADMIN_PIN`, `PANEL_PIN`, `API_MID`, `UPI_ID`, `QR_API_URL`, `VERIFY_API_URL`, `BOT_NAME`, `ADMIN_USERNAME`, `PANEL_LOGO_URL` all read from environment variables. `BOT_NAME` defaults to `ev loader`. `ADMIN_PORT` follows Render's `PORT`. |
 | `bot.py` | Stops with a clear message if `BOT_TOKEN` is missing. |
 | `admin.py` | Flask session secret is random instead of the hardcoded string. |
 | `Dockerfile` | Health check uses `$PORT` instead of a fixed 3000. |
 | `render.yaml` | `plan: free`, no paid disk, secrets declared with `sync: false`. |
 
 The shop logic, pricing, emojis and admin pages are unchanged.
-
-## Branding (Snake Engine)
-
-- **Name:** `Snake Engine` (set `BOT_NAME` in Render to change it again).
-- **Logo:** the crowned green snake emblem is embedded inside `config.py` as a base64 PNG
-  (transparent background), so the panel works with no external image host. A full-size copy
-  also sits at `assets/logo.png`. To swap it later, set `PANEL_LOGO_URL` to any public image
-  URL, or drop a new base64 data URI into `_LOGO_DATA_URI`.
-- **Colours:** panel theme is built from the logo — snake green `#17C60D` (primary),
-  `#4ADE3B` (light), `#0A7A03` (deep) on near-black charcoal `#0B100D` / `#131A16` / `#19211B`.
-  All of it lives in the CSS variables at the top of `BASE_CSS` in `admin.py`.
-  Red stays reserved for destructive actions and errors, amber for promos, violet for VIP accents.
 
 ## Environment variables to set in Render -> Environment
 
